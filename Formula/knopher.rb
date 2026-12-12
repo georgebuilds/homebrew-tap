@@ -1,8 +1,8 @@
 class Knopher < Formula
   desc "Zero-dependency local CLI for OKF v0.3 Markdown knowledge bundles"
   homepage "https://github.com/georgebuilds/knopher"
-  url "https://github.com/georgebuilds/knopher/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "acf8be87470ba5bbd37436742aad3bcf64b85282fb6b2e3ab48725ea2c13855b"
+  url "https://github.com/georgebuilds/knopher/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "6c01b8c0fd2a6b6550a6b14c167dcc963e584b3096ca18663b56063a8f922756"
   license "MIT"
 
   depends_on "go" => :build
