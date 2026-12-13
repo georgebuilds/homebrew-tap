@@ -1,0 +1,98 @@
+name: Sync Knopher release
+
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-knopher
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Find the latest stable formula
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=georgebuilds/knopher
+          tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          # The source-built 0.2.1 release predates the generated formula asset.
+          if grep -Fq "https://github.com/$repo/archive/refs/tags/$tag.tar.gz" Formula/knopher.rb; then
+            exit 0
+          fi
+          gh release download "$tag" --repo "$repo" --pattern knopher.rb
+          if ! cmp -s knopher.rb Formula/knopher.rb; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outputs.tag != ''
+        with:
+          name: knopher-formula
+          path: knopher.rb
+          if-no-files-found: error
+
+  test:
+    needs: candidate
+    if: needs.candidate.outputs.tag != ''
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
+        with:
+          stable: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: knopher-formula
+          path: Formula
+      - name: Install the release candidate and check both commands
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          RELEASE_TAG: ${{ needs.candidate.outputs.tag }}
+        run: |
+          brew install georgebuilds/tap/knopher
+          brew test georgebuilds/tap/knopher
+          test "$(knopher --version)" = "knopher ${RELEASE_TAG#v}"
+          test "$(knp --version)" = "knp ${RELEASE_TAG#v}"
+          knp search --help > help.txt 2>&1
+          grep -Fx 'Usage of knp search:' help.txt
+          grep -F -- '-paths-only' help.txt
+          grep -F -- '-tag' help.txt
+
+  publish:
+    needs: [candidate, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: knopher-formula
+          path: Formula
+      - name: Publish the tested formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.candidate.outputs.tag }}
+        run: |
+          test "$(gh api repos/georgebuilds/knopher/releases/latest --jq .tag_name)" = "$RELEASE_TAG"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Formula/knopher.rb
+          git commit -m "Update Knopher formula to $RELEASE_TAG"
+          git push origin HEAD:main

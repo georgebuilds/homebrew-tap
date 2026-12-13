@@ -34,7 +34,7 @@ To see the installed release, run `carlos version`, `packrat --version`, or `knp
 | `packrat` | TUI archival tool | [georgebuilds/packrat](https://github.com/georgebuilds/packrat) |
 | `knopher` | Zero-dependency local CLI for OKF v0.3 Markdown knowledge bundles (with `knp` alias) | [georgebuilds/knopher](https://github.com/georgebuilds/knopher) |
 
-Carlos and Packrat install macOS and Linux binaries from their GitHub Releases. GoReleaser generates each formula from its upstream configuration. Knopher 0.2.1 builds from the tagged source archive and installs the `knp` alias. Future approved Knopher releases generate a binary formula from the upstream release configuration.
+Carlos and Packrat install macOS and Linux binaries from their GitHub Releases. GoReleaser generates each formula from its upstream configuration. Knopher 0.2.1 builds from the tagged source archive and installs the `knp` alias. Future approved Knopher releases include a generated binary formula. The [tap sync workflow](.github/workflows/sync-knopher.yml) checks the latest stable release daily and tests a changed formula on Linux and macOS before publishing it.
 
 | Project | Formula generation | Release artifacts used by the tap on Linux x86_64 as of December 12, 2026 |
 |---------|--------------------|--------------------------------------------------------------------------|
