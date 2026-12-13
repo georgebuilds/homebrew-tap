@@ -4,23 +4,15 @@ Homebrew formulae for [@georgebuilds](https://github.com/georgebuilds) projects.
 
 ## Install
 
-```bash
-brew tap georgebuilds/tap
-```
-
-Then any of:
-
-```bash
-brew install carlos    # pure-Go TUI agent
-brew install packrat   # TUI archival tool
-brew install knopher   # zero-dependency OKF v0.3 CLI (with knp alias)
-```
-
-Or as a one-liner:
+Run the command for the tool you want. Homebrew adds the tap automatically.
 
 ```bash
 brew install georgebuilds/tap/carlos
+brew install georgebuilds/tap/packrat
+brew install georgebuilds/tap/knopher
 ```
+
+On Homebrew versions that enforce tap trust, installing by the full name records trust for that formula alone. Run the command only if you trust the formula's code to run on your machine.
 
 ## Formulae
 
