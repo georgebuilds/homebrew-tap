@@ -1,0 +1,56 @@
+name: Install checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
+        with:
+          stable: true
+      - name: Install and test the formulae from this revision
+        run: |
+          test "$(git -C "$(brew --repo georgebuilds/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          for tool in carlos packrat knopher; do
+            brew install "georgebuilds/tap/$tool"
+            brew test "georgebuilds/tap/$tool"
+          done
+      - name: Check first commands against published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$(mktemp -d)"
+          carlos help > carlos-help 2>&1
+          grep -F 'carlos please [flags] <prompt>' carlos-help
+          grep -F 'carlos sessions list' carlos-help
+          packrat add --help > packrat-help 2>&1
+          grep -F 'usage: packrat add <url> [--lfs] [--branches=main,develop] [--disabled]' packrat-help
+          knp search --help > knopher-help 2>&1
+          grep -Fx 'Usage of knp search:' knopher-help
+          grep -F -- '-paths-only' knopher-help
+          grep -F -- '-tag' knopher-help
+
+          release_tag() {
+            gh api "repos/georgebuilds/$1/releases/latest" --jq .tag_name
+          }
+          carlos_tag=$(release_tag carlos)
+          packrat_tag=$(release_tag packrat)
+          knopher_tag=$(release_tag knopher)
+          test "$(carlos version)" = "carlos $carlos_tag"
+          [[ "$(packrat --version)" == "packrat ${packrat_tag#v} (commit: "* ]]
+          test "$(knp --version)" = "knp ${knopher_tag#v}"
+          test "$(knopher --version)" = "knopher ${knopher_tag#v}"
