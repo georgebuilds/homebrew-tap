@@ -34,10 +34,10 @@ To see the installed release, run `carlos version`, `packrat --version`, or `knp
 | `packrat` | TUI archival tool | [georgebuilds/packrat](https://github.com/georgebuilds/packrat) |
 | `knopher` | Zero-dependency local CLI for OKF v0.3 Markdown knowledge bundles (with `knp` alias) | [georgebuilds/knopher](https://github.com/georgebuilds/knopher) |
 
-Carlos and Packrat install macOS and Linux binaries from their GitHub Releases. GoReleaser generates each formula from its upstream configuration. Knopher 0.2.1 builds from the tagged source archive and installs the `knp` alias. Future approved Knopher releases include a generated binary formula. The [tap sync workflow](.github/workflows/sync-knopher.yml) checks the latest stable release daily and tests a changed formula on Linux and macOS before publishing it.
+All three formulae install macOS and Linux binaries from their GitHub Releases. GoReleaser generates each formula from its upstream configuration, so make lasting changes upstream rather than editing `Formula/*.rb` directly. Knopher also installs the `knp` alias, and the [tap sync workflow](.github/workflows/sync-knopher.yml) checks its latest stable release daily and tests a changed formula on Linux and macOS before publishing `Formula/knopher.rb`.
 
-| Project | Formula generation | Release artifacts used by the tap on Linux x86_64 as of December 12, 2026 |
-|---------|--------------------|--------------------------------------------------------------------------|
-| Carlos | [Release configuration](https://github.com/georgebuilds/carlos/blob/main/.goreleaser.yaml) | [v0.8.26](https://github.com/georgebuilds/carlos/releases/tag/v0.8.26) · `carlos_0.8.26_linux_x86_64.tar.gz` |
-| Packrat | [Release configuration](https://github.com/georgebuilds/packrat/blob/main/.goreleaser.yaml) | [v0.1.0](https://github.com/georgebuilds/packrat/releases/tag/v0.1.0) · `packrat_0.1.0_linux_amd64.tar.gz` |
-| Knopher | [Release configuration](https://github.com/georgebuilds/knopher/blob/main/.goreleaser.yaml) | [v0.2.1 source tarball](https://github.com/georgebuilds/knopher/archive/refs/tags/v0.2.1.tar.gz) · the [binary release](https://github.com/georgebuilds/knopher/releases/tag/v0.2.1) also includes `checksums.txt`. |
+| Project | Formula generation | Tap formula and release artifacts |
+|---------|--------------------|-----------------------------------|
+| Carlos | [Release configuration](https://github.com/georgebuilds/carlos/blob/main/.goreleaser.yaml) | [`Formula/carlos.rb`](Formula/carlos.rb) · [GitHub Releases](https://github.com/georgebuilds/carlos/releases) (macOS and Linux binaries) |
+| Packrat | [Release configuration](https://github.com/georgebuilds/packrat/blob/main/.goreleaser.yaml) | [`Formula/packrat.rb`](Formula/packrat.rb) · [GitHub Releases](https://github.com/georgebuilds/packrat/releases) (macOS and Linux binaries) |
+| Knopher | [Release configuration](https://github.com/georgebuilds/knopher/blob/main/.goreleaser.yaml) | [`Formula/knopher.rb`](Formula/knopher.rb) · [GitHub Releases](https://github.com/georgebuilds/knopher/releases) (macOS and Linux binaries, synced by workflow) |
