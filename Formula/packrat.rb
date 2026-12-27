@@ -5,7 +5,7 @@
 class Packrat < Formula
   desc "TUI tool for archiving Git repos, IPFS snapshots, Wikipedia, RSS feeds, and OpenStreetMap data"
   homepage "https://github.com/georgebuilds/packrat"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   depends_on "git"
@@ -13,8 +13,8 @@ class Packrat < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.0/packrat_0.1.0_darwin_amd64.tar.gz"
-      sha256 "a1c7e365274511488d89736e11630522e36c9fa856e565b8ba96073600fe86a6"
+      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.1/packrat_0.1.1_darwin_amd64.tar.gz"
+      sha256 "9dad79fa4f26819e5f98845b509d77b50bfdb6a6ee74b299b3bd9ed4f9e43972"
 
       define_method(:install) do
         bin.install "packrat"
@@ -24,8 +24,8 @@ class Packrat < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.0/packrat_0.1.0_darwin_arm64.tar.gz"
-      sha256 "5b9d1ee2ac793e71f81f2660c48b09b49eee742648242018d076d0a7535eac25"
+      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.1/packrat_0.1.1_darwin_arm64.tar.gz"
+      sha256 "1a2b9de2719d7d18199cbf8d4b9f64a9ab1abe15797e733d684c11b07366a291"
 
       define_method(:install) do
         bin.install "packrat"
@@ -38,8 +38,8 @@ class Packrat < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.0/packrat_0.1.0_linux_amd64.tar.gz"
-      sha256 "f5e19ec2e14e14d6bad31d0cfc22224af012c1715bbe9081504f1c87d17f7972"
+      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.1/packrat_0.1.1_linux_amd64.tar.gz"
+      sha256 "3ea72d0623e24da277303f86d9c21d5ad8222509be2726f76b18885d7b084f20"
       define_method(:install) do
         bin.install "packrat"
 
@@ -48,8 +48,8 @@ class Packrat < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.0/packrat_0.1.0_linux_arm64.tar.gz"
-      sha256 "519fe961627502e547a5d71dd81dcb70d6925f18e14c94d0dfa2cecd74e8010f"
+      url "https://github.com/georgebuilds/packrat/releases/download/v0.1.1/packrat_0.1.1_linux_arm64.tar.gz"
+      sha256 "f9bf7d67e9ea4260c27465a33f52a23d9dcbd5f6c2b026465f602875e028243c"
       define_method(:install) do
         bin.install "packrat"
 
