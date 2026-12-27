@@ -5,21 +5,21 @@
 class Carlos < Formula
   desc "Pure-Go TUI agent with skill induction and sub-agent supervision."
   homepage "https://github.com/georgebuilds/carlos"
-  version "0.8.26"
+  version "0.8.27"
   license "GPL-3.0-or-later"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.26/carlos_0.8.26_darwin_x86_64.tar.gz"
-      sha256 "c92836d889d9666304cc0d47ed58979dfe7f31a40fd499001b288387449e88b4"
+      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.27/carlos_0.8.27_darwin_x86_64.tar.gz"
+      sha256 "66e4e2b5b5f0b6fd501e8d7331b5c4596fd5ec998adbd0ded51aecb7121d4051"
 
       define_method(:install) do
         bin.install "carlos"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.26/carlos_0.8.26_darwin_arm64.tar.gz"
-      sha256 "dff9b6b130017727586f81871a0e970c100edef5aefd8eb64d4b778e9e3eedcf"
+      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.27/carlos_0.8.27_darwin_arm64.tar.gz"
+      sha256 "b634ffd9c89aad3c8f90a68b0245258f24692d43777dc10093c9fc52e21bb89b"
 
       define_method(:install) do
         bin.install "carlos"
@@ -29,15 +29,15 @@ class Carlos < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.26/carlos_0.8.26_linux_x86_64.tar.gz"
-      sha256 "8cdd175f901d3d6e5b2eb90b75714790fd83553003a9e941647663aeba6cc96d"
+      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.27/carlos_0.8.27_linux_x86_64.tar.gz"
+      sha256 "9b05e726a6798166517423386b223e6681c49119e36f8b3b201fbfacf4e416e7"
       define_method(:install) do
         bin.install "carlos"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.26/carlos_0.8.26_linux_arm64.tar.gz"
-      sha256 "e2c4c6ae400745d2a778cf90a524939ae91bed5d088e6dca6287c65a2a8b2bf6"
+      url "https://github.com/georgebuilds/carlos/releases/download/v0.8.27/carlos_0.8.27_linux_arm64.tar.gz"
+      sha256 "a5faf0eb3c7a065fc2d74c7894375d3ce295d7554d9189aa0dbb1bc4ffb4023c"
       define_method(:install) do
         bin.install "carlos"
       end
